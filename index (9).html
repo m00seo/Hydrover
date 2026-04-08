@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydrover — Termoidraulica Raffaele Barbotti</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0b1d35;
+  --navy2: #112540;
+  --blue: #1a6fd4;
+  --blue2: #2b82e8;
+  --azure: #45b0f0;
+  --cream: #f2f7fd;
+  --white: #ffffff;
+  --text: #0b1d35;
+  --text2: #344e6e;
+  --muted: #6b85a0;
+  --border: rgba(26,111,212,0.13);
+  --border2: rgba(26,111,212,0.22);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6vw;
+  background: rgba(11,29,53,0.97);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(69,176,240,0.1);
+  transition: height 0.3s;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark {
+  width: 38px; height: 38px; border-radius: 9px;
+  background: linear-gradient(135deg, var(--blue), var(--azure));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.logo-name { font-size: 18px; font-weight: 800; color: #fff; letter-spacing: -0.03em; }
+.logo-name span { color: var(--azure); }
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: 13px; font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--azure); }
+.nav-btn {
+  display: inline-block; padding: 9px 20px;
+  background: var(--blue); border-radius: 8px;
+  font-size: 13px; font-weight: 700; color: #fff;
+  text-decoration: none; white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+.nav-btn:hover { background: var(--blue2); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex; align-items: center;
+  padding: 120px 6vw 80px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 40%, rgba(26,111,212,0.18), transparent),
+    radial-gradient(ellipse 40% 60% at 10% 80%, rgba(69,176,240,0.1), transparent);
+}
+.hero::after {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(69,176,240,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(69,176,240,0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.hero-inner { position: relative; z-index: 2; max-width: 640px; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(69,176,240,0.1); border: 1px solid rgba(69,176,240,0.25);
+  border-radius: 100px; padding: 5px 14px; margin-bottom: 28px;
+  opacity: 0; animation: up 0.6s ease 0.1s forwards;
+}
+.tag-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--azure);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.tag span { font-size: 12px; font-weight: 600; color: var(--azure); letter-spacing: 0.07em; text-transform: uppercase; }
+
+.hero h1 {
+  font-size: clamp(40px, 5.5vw, 70px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: #fff;
+  margin-bottom: 22px;
+  opacity: 0; animation: up 0.7s ease 0.2s forwards;
+}
+.hero h1 .hl { color: var(--azure); }
+
+.hero-sub {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.55);
+  max-width: 480px;
+  margin-bottom: 36px;
+  opacity: 0; animation: up 0.7s ease 0.3s forwards;
+}
+
+.hero-btns {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  opacity: 0; animation: up 0.7s ease 0.4s forwards;
+}
+.btn-main {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px;
+  background: var(--blue); border-radius: 10px;
+  font-size: 15px; font-weight: 700; color: #fff;
+  text-decoration: none;
+  box-shadow: 0 6px 28px rgba(26,111,212,0.38);
+  transition: all 0.2s;
+}
+.btn-main:hover { background: var(--blue2); transform: translateY(-2px); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px;
+  border: 1.5px solid rgba(255,255,255,0.18); border-radius: 10px;
+  font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.75);
+  text-decoration: none; transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: var(--azure); color: var(--azure); }
+
+.hero-nums {
+  display: flex; gap: 0; margin-top: 56px; padding-top: 44px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  flex-wrap: wrap;
+  opacity: 0; animation: up 0.7s ease 0.5s forwards;
+}
+.hero-num { padding: 0 36px 0 0; }
+.hero-num + .hero-num { border-left: 1px solid rgba(255,255,255,0.1); padding-left: 36px; }
+.num-val { font-size: 36px; font-weight: 800; letter-spacing: -0.04em; color: #fff; line-height: 1; }
+.num-val span { color: var(--azure); }
+.num-lbl {
+  font-size: 12px; font-weight: 600;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase; letter-spacing: 0.1em; margin-top: 6px;
+}
+
+.hero-wave { position: absolute; bottom: -1px; left: 0; right: 0; height: 80px; }
+.hero-wave svg { width: 100%; height: 100%; display: block; }
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* LAYOUT */
+.section { padding: 96px 6vw; }
+.section-dark { background: var(--navy); }
+.section-white { background: var(--white); }
+.section-cream { background: var(--cream); }
+
+.eyebrow {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--blue); margin-bottom: 12px;
+}
+.eyebrow-light { color: var(--azure); }
+
+h2 {
+  font-size: clamp(28px, 3.2vw, 42px);
+  font-weight: 800; line-height: 1.12;
+  letter-spacing: -0.025em; margin-bottom: 16px;
+}
+h2 .hl { color: var(--blue); }
+h2 .hl-w { color: var(--azure); }
+
+.lead { font-size: 16px; line-height: 1.72; color: var(--muted); max-width: 540px; }
+.lead-light { color: rgba(255,255,255,0.5); }
+.center { text-align: center; }
+.center .lead { margin: 0 auto; }
+
+/* SERVIZI */
+.grid3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 52px; }
+.scard {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(69,176,240,0.12);
+  border-radius: 14px; padding: 30px 26px;
+  transition: all 0.25s;
+}
+.scard:hover { border-color: rgba(69,176,240,0.3); background: rgba(255,255,255,0.07); transform: translateY(-3px); }
+.scard-icon {
+  width: 50px; height: 50px; border-radius: 12px;
+  background: rgba(26,111,212,0.15); border: 1px solid rgba(26,111,212,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 18px;
+}
+.scard h3 { font-size: 17px; font-weight: 700; color: #fff; margin-bottom: 10px; letter-spacing: -0.01em; }
+.scard p { font-size: 14px; line-height: 1.68; color: rgba(255,255,255,0.47); }
+.scard-list { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+.scard-list li {
+  font-size: 13px; font-weight: 500;
+  color: rgba(69,176,240,0.85);
+  display: flex; align-items: center; gap: 7px; list-style: none;
+}
+.scard-list li::before { content: '→'; font-size: 11px; }
+
+/* CHI SIAMO */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.visual-box { position: relative; height: 440px; }
+.vb-main {
+  position: absolute; inset: 0;
+  background: linear-gradient(140deg, var(--navy2), var(--blue));
+  border-radius: 18px; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 30px;
+}
+.vb-main::before { content: '🔧'; position: absolute; top: 28px; left: 28px; font-size: 72px; opacity: 0.1; }
+.vb-label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; }
+.vb-name { font-size: 22px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.3; }
+.vb-name small { font-size: 14px; font-weight: 500; color: var(--azure); display: block; margin-top: 3px; }
+.vb-float {
+  position: absolute; bottom: -16px; right: -14px;
+  background: var(--white); border-radius: 12px;
+  padding: 18px 22px; box-shadow: 0 16px 48px rgba(0,0,0,0.13);
+}
+.vb-float-num { font-size: 36px; font-weight: 800; color: var(--blue); letter-spacing: -0.04em; line-height: 1; }
+.vb-float-lbl { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.09em; margin-top: 4px; }
+.vb-badge {
+  position: absolute; top: 18px; right: -10px;
+  background: var(--azure); color: var(--navy);
+  font-size: 11px; font-weight: 800; padding: 7px 13px;
+  border-radius: 100px; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.cs-points { margin-top: 26px; display: flex; flex-direction: column; gap: 18px; }
+.cs-point { display: flex; gap: 14px; align-items: flex-start; }
+.cs-point-icon {
+  width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+  background: rgba(26,111,212,0.09); border: 1px solid rgba(26,111,212,0.15);
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.cs-point-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.cs-point-desc { font-size: 13.5px; color: var(--muted); line-height: 1.62; }
+
+/* PROCESSO */
+.steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 0; margin-top: 52px; position: relative; }
+.steps::before {
+  content: ''; position: absolute;
+  top: 30px; left: 12.5%; right: 12.5%; height: 2px;
+  background: linear-gradient(90deg, var(--blue), var(--azure)); z-index: 0;
+}
+.step { text-align: center; padding: 0 18px; position: relative; z-index: 1; }
+.step-num {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--azure));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 800; color: #fff;
+  margin: 0 auto 18px; box-shadow: 0 6px 20px rgba(26,111,212,0.3);
+}
+.step h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.step p { font-size: 13.5px; color: var(--muted); line-height: 1.62; }
+
+/* PERCHÉ NOI */
+.grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-top: 52px; }
+.pcard {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 14px; padding: 26px 22px; text-align: center;
+  box-shadow: 0 2px 14px rgba(10,20,40,0.05); transition: all 0.25s;
+}
+.pcard:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(26,111,212,0.1); border-color: var(--border2); }
+.pcard-icon { font-size: 34px; display: block; margin-bottom: 14px; }
+.pcard h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; }
+.pcard p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+/* RECENSIONI PLACEHOLDER */
+.rec-wrap {
+  margin-top: 52px;
+  background: var(--white);
+  border: 2px dashed rgba(26,111,212,0.2);
+  border-radius: 16px; padding: 52px 40px;
+  text-align: center;
+}
+.rec-icon { font-size: 44px; display: block; opacity: 0.45; margin-bottom: 18px; }
+.rec-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 10px; }
+.rec-desc { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 460px; margin: 0 auto 24px; }
+.rec-note {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(26,111,212,0.06); border: 1px solid rgba(26,111,212,0.12);
+  border-radius: 8px; padding: 10px 18px;
+  font-size: 13px; font-weight: 600; color: var(--blue);
+}
+.rec-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 28px; }
+.rec-card {
+  background: var(--cream); border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px 18px; text-align: left;
+}
+.rec-stars { font-size: 14px; color: #e0a500; margin-bottom: 10px; }
+.rec-text {
+  font-size: 13px; color: rgba(26,111,212,0.32); font-style: italic;
+  line-height: 1.6; border: 1px dashed rgba(26,111,212,0.15);
+  border-radius: 6px; padding: 10px 12px; margin-bottom: 14px;
+}
+.rec-author { display: flex; align-items: center; gap: 10px; }
+.rec-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(26,111,212,0.08);
+  border: 2px dashed rgba(26,111,212,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.rec-name { font-size: 12px; font-weight: 700; color: rgba(26,111,212,0.38); font-style: italic; }
+.rec-loc { font-size: 11px; color: rgba(26,111,212,0.22); }
+
+/* CONTATTI */
+.cont-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.cont-details { margin-top: 32px; display: flex; flex-direction: column; gap: 18px; }
+.cont-item { display: flex; gap: 14px; align-items: flex-start; }
+.cont-icon {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  background: rgba(26,111,212,0.18); border: 1px solid rgba(26,111,212,0.28);
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+}
+.cont-lbl { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.32); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+.cont-val { font-size: 15px; font-weight: 600; color: #fff; }
+.cont-val a { color: var(--azure); text-decoration: none; }
+.cont-val a:hover { color: #fff; }
+
+.cform { background: rgba(255,255,255,0.04); border: 1px solid rgba(69,176,240,0.15); border-radius: 18px; padding: 34px; }
+.cform-title { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 22px; letter-spacing: -0.01em; }
+.fg { margin-bottom: 14px; }
+.fg label { display: block; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.36); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.fg input, .fg select, .fg textarea {
+  width: 100%; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 9px; padding: 11px 14px;
+  font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; color: #fff;
+  outline: none; transition: border-color 0.2s;
+}
+.fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,0.22); }
+.fg input:focus, .fg select:focus, .fg textarea:focus { border-color: rgba(69,176,240,0.45); }
+.fg select option { background: var(--navy2); color: #fff; }
+.fg textarea { min-height: 96px; resize: vertical; }
+.fg2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.submit-btn {
+  width: 100%; padding: 14px; background: var(--blue); border: none; border-radius: 9px;
+  font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; color: #fff;
+  cursor: pointer; margin-top: 6px; transition: all 0.2s;
+}
+.submit-btn:hover { background: var(--blue2); transform: translateY(-1px); }
+.form-note { font-size: 11.5px; color: rgba(255,255,255,0.22); text-align: center; margin-top: 10px; line-height: 1.6; }
+
+/* FOOTER */
+footer {
+  background: #060f1d; padding: 28px 6vw;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12.5px; color: rgba(255,255,255,0.28);
+  border-top: 1px solid rgba(255,255,255,0.05);
+  flex-wrap: wrap; gap: 12px;
+}
+footer strong { color: rgba(255,255,255,0.55); }
+footer a { color: rgba(69,176,240,0.55); text-decoration: none; }
+footer a:hover { color: var(--azure); }
+
+/* WA FLOAT */
+.wa-btn {
+  position: fixed; bottom: 26px; right: 26px; z-index: 200;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: #25d366; color: #fff; font-size: 25px;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none; box-shadow: 0 6px 28px rgba(37,211,102,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-btn:hover { transform: scale(1.1); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+.d1 { transition-delay: 0.08s; }
+.d2 { transition-delay: 0.16s; }
+.d3 { transition-delay: 0.24s; }
+.d4 { transition-delay: 0.32s; }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  .grid3 { grid-template-columns: 1fr 1fr; }
+  .grid4 { grid-template-columns: 1fr 1fr; }
+  .two-col { grid-template-columns: 1fr; gap: 48px; }
+  .visual-box { height: 300px; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .steps::before { display: none; }
+  .cont-inner { grid-template-columns: 1fr; gap: 48px; }
+  .rec-cards { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+@media (max-width: 600px) {
+  .grid3, .grid4, .steps { grid-template-columns: 1fr; }
+  .hero-nums { flex-direction: column; }
+  .hero-num + .hero-num { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); padding-left: 0; padding-top: 20px; margin-top: 20px; }
+  .fg2 { grid-template-columns: 1fr; }
+  .vb-float { right: 8px; }
+  .rec-wrap { padding: 36px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-mark">💧</div>
+    <div class="logo-name">Hydro<span>ver</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servizi">Servizi</a></li>
+    <li><a href="#chisiamo">Chi Siamo</a></li>
+    <li><a href="#processo">Come Lavoriamo</a></li>
+    <li><a href="#recensioni">Recensioni</a></li>
+  </ul>
+  <a class="nav-btn" href="#contatti">Richiedi Preventivo</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="tag">
+      <div class="tag-dot"></div>
+      <span>Termoidraulica professionale — Zona Pavia</span>
+    </div>
+    <h1>Impianti idraulici<br>che <span class="hl">durano.</span></h1>
+    <p class="hero-sub">Hydrover è la tua soluzione di fiducia per installazione, manutenzione e riparazione di impianti termoidraulici. Rapidità, qualità e massima affidabilità — a casa tua.</p>
+    <div class="hero-btns">
+      <a href="#contatti" class="btn-main">🔧 Preventivo Gratuito</a>
+      <a href="tel:+39XXXXXXXXXX" class="btn-ghost">📞 Chiama Ora</a>
+    </div>
+    <div class="hero-nums">
+      <div class="hero-num">
+        <div class="num-val">15<span>+</span></div>
+        <div class="num-lbl">Anni di esperienza</div>
+      </div>
+      <div class="hero-num">
+        <div class="num-val">500<span>+</span></div>
+        <div class="num-lbl">Clienti soddisfatti</div>
+      </div>
+      <div class="hero-num">
+        <div class="num-val">24<span>h</span></div>
+        <div class="num-lbl">Pronto intervento</div>
+      </div>
+      <div class="hero-num">
+        <div class="num-val">100<span>%</span></div>
+        <div class="num-lbl">Garanzia lavori</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 40 C400 80 800 0 1200 40 C1340 55 1400 30 1440 40 L1440 80 L0 80 Z" fill="#f2f7fd"/>
+    </svg>
+  </div>
+</section>
+
+<!-- SERVIZI -->
+<section class="section section-dark" id="servizi">
+  <div class="center reveal">
+    <div class="eyebrow eyebrow-light">I nostri servizi</div>
+    <h2 style="color:#fff">Tutto quello che serve<br><span class="hl-w">al tuo impianto</span></h2>
+    <p class="lead lead-light">Dall'emergenza alla manutenzione programmata — Raffaele Barbotti si occupa di tutto.</p>
+  </div>
+  <div class="grid3">
+    <div class="scard reveal d1">
+      <div class="scard-icon">🔥</div>
+      <h3>Caldaie & Riscaldamento</h3>
+      <p>Installazione, manutenzione e riparazione di caldaie a gas, a condensazione e pompe di calore.</p>
+      <ul class="scard-list">
+        <li>Caldaie a condensazione</li>
+        <li>Pompe di calore</li>
+        <li>Termostati smart</li>
+        <li>Manutenzione annuale</li>
+      </ul>
+    </div>
+    <div class="scard reveal d2">
+      <div class="scard-icon">💧</div>
+      <h3>Impianti Idraulici</h3>
+      <p>Realizzazione e rifacimento di impianti idraulici civili. Perdite, tubazioni, raccorderie e sanitari.</p>
+      <ul class="scard-list">
+        <li>Perdite e rotture urgenti</li>
+        <li>Rifacimento impianti</li>
+        <li>Tubazioni multistrato</li>
+        <li>Scarichi e fognature</li>
+      </ul>
+    </div>
+    <div class="scard reveal d3">
+      <div class="scard-icon">🚿</div>
+      <h3>Sanitari & Bagno</h3>
+      <p>Installazione sanitari, rubinetteria, docce e vasche. Ristrutturazione bagno completa o parziale.</p>
+      <ul class="scard-list">
+        <li>Installazione sanitari</li>
+        <li>Box doccia e vasche</li>
+        <li>Rubinetterie di design</li>
+        <li>Ristrutturazione bagno</li>
+      </ul>
+    </div>
+    <div class="scard reveal d1">
+      <div class="scard-icon">🌡️</div>
+      <h3>Riscaldamento a Pavimento</h3>
+      <p>Progettazione e installazione di impianti radianti. Massimo comfort, minima spesa energetica.</p>
+      <ul class="scard-list">
+        <li>Pannelli radianti</li>
+        <li>Raffrescamento estivo</li>
+        <li>Regolazione zona per zona</li>
+      </ul>
+    </div>
+    <div class="scard reveal d2">
+      <div class="scard-icon">☀️</div>
+      <h3>Solare Termico</h3>
+      <p>Pannelli solari termici per acqua calda sanitaria. Risparmio energetico certificato e incentivi fiscali.</p>
+      <ul class="scard-list">
+        <li>Pannelli solari termici</li>
+        <li>Serbatoi di accumulo</li>
+        <li>Incentivi fiscali disponibili</li>
+      </ul>
+    </div>
+    <div class="scard reveal d3">
+      <div class="scard-icon">⚡</div>
+      <h3>Urgenze H24</h3>
+      <p>Perdita d'acqua, caldaia spenta, rottura improvvisa? Interveniamo entro 24 ore, anche nei weekend.</p>
+      <ul class="scard-list">
+        <li>Pronto intervento</li>
+        <li>Weekend e festivi</li>
+        <li>Pavia e provincia</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CHI SIAMO -->
+<section class="section section-white" id="chisiamo">
+  <div class="two-col">
+    <div class="visual-box reveal">
+      <div class="vb-main">
+        <div class="vb-label">Hydrover dal 2009</div>
+        <div class="vb-name">Raffaele Barbotti<small>Termoidraulica di fiducia</small></div>
+      </div>
+      <div class="vb-float">
+        <div class="vb-float-num">500+</div>
+        <div class="vb-float-lbl">Clienti soddisfatti</div>
+      </div>
+      <div class="vb-badge">✓ Certificato</div>
+    </div>
+    <div class="reveal d2">
+      <div class="eyebrow">Chi siamo</div>
+      <h2>Esperienza e passione<br>per ogni <span class="hl">lavoro</span></h2>
+      <p class="lead">Hydrover nasce dalla passione di Raffaele Barbotti per il lavoro ben fatto. Con oltre 15 anni di esperienza, offriamo soluzioni su misura dalla piccola riparazione al grande impianto.</p>
+      <div class="cs-points">
+        <div class="cs-point">
+          <div class="cs-point-icon">🎓</div>
+          <div>
+            <div class="cs-point-title">Tecnico certificato</div>
+            <div class="cs-point-desc">Abilitazioni aggiornate per impianti a gas, termici e idraulici in totale sicurezza e conformità normativa.</div>
+          </div>
+        </div>
+        <div class="cs-point">
+          <div class="cs-point-icon">📍</div>
+          <div>
+            <div class="cs-point-title">Zona Pavia e provincia</div>
+            <div class="cs-point-desc">Interveniamo rapidamente in tutta la provincia. Conosciamo il territorio e siamo sempre vicini ai nostri clienti.</div>
+          </div>
+        </div>
+        <div class="cs-point">
+          <div class="cs-point-icon">🛡️</div>
+          <div>
+            <div class="cs-point-title">Garanzia su tutti i lavori</div>
+            <div class="cs-point-desc">Ogni intervento è garantito. Materiali certificati e manodopera qualificata per la tua totale tranquillità.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COME LAVORIAMO -->
+<section class="section section-cream" id="processo">
+  <div class="center reveal">
+    <div class="eyebrow">Come lavoriamo</div>
+    <h2>4 passi verso il tuo<br><span class="hl">impianto perfetto</span></h2>
+  </div>
+  <div class="steps">
+    <div class="step reveal d1">
+      <div class="step-num">1</div>
+      <h3>Contattaci</h3>
+      <p>Chiamaci o compila il modulo. Descrivi il problema o quello che vuoi realizzare.</p>
+    </div>
+    <div class="step reveal d2">
+      <div class="step-num">2</div>
+      <h3>Sopralluogo</h3>
+      <p>Veniamo da te per valutare la situazione e capire esattamente cosa è necessario.</p>
+    </div>
+    <div class="step reveal d3">
+      <div class="step-num">3</div>
+      <h3>Preventivo gratuito</h3>
+      <p>Ricevi un preventivo chiaro e dettagliato. Prezzi trasparenti, nessuna sorpresa.</p>
+    </div>
+    <div class="step reveal d4">
+      <div class="step-num">4</div>
+      <h3>Lavoriamo</h3>
+      <p>Eseguiamo il lavoro con cura e pulizia. Al termine tutto funzionante e garantito.</p>
+    </div>
+  </div>
+  <div class="grid4">
+    <div class="pcard reveal d1">
+      <span class="pcard-icon">⚡</span>
+      <h3>Intervento Rapido</h3>
+      <p>Operativi h24 per le urgenze. Rispondiamo entro pochi minuti e interveniamo in giornata.</p>
+    </div>
+    <div class="pcard reveal d2">
+      <span class="pcard-icon">💰</span>
+      <h3>Prezzi Trasparenti</h3>
+      <p>Preventivo gratuito e dettagliato. Nessun costo nascosto, nessuna sorpresa in fattura.</p>
+    </div>
+    <div class="pcard reveal d3">
+      <span class="pcard-icon">🏅</span>
+      <h3>Qualità Garantita</h3>
+      <p>Solo materiali certificati e i migliori brand. Lavoriamo a regola d'arte, sempre.</p>
+    </div>
+    <div class="pcard reveal d4">
+      <span class="pcard-icon">🤝</span>
+      <h3>Fiducia dal 2009</h3>
+      <p>Centinaia di clienti soddisfatti ci scelgono ogni anno. Il passaparola è la nostra pubblicità.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECENSIONI -->
+<section class="section section-white" id="recensioni">
+  <div class="center reveal">
+    <div class="eyebrow">Recensioni clienti</div>
+    <h2>Cosa dicono i nostri <span class="hl">clienti</span></h2>
+    <p class="lead">Qui verranno inserite le recensioni reali. Raccoglile da Google Maps o Facebook e aggiungile al sito.</p>
+  </div>
+  <div class="rec-wrap reveal">
+    <span class="rec-icon">⭐</span>
+    <div class="rec-title">Sezione recensioni — da completare</div>
+    <p class="rec-desc">Chiedi ai tuoi clienti soddisfatti una breve recensione e inseriscila qui. Puoi raccoglierle da Google Maps, Facebook o direttamente a voce.</p>
+    <div class="rec-note">📋 Da inserire: nome del cliente, città e testo della recensione reale</div>
+    <div class="rec-cards">
+      <div class="rec-card">
+        <div class="rec-stars">★★★★★</div>
+        <div class="rec-text">« Testo della recensione da inserire »</div>
+        <div class="rec-author">
+          <div class="rec-avatar">👤</div>
+          <div>
+            <div class="rec-name">Nome Cliente</div>
+            <div class="rec-loc">Città, Provincia</div>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-stars">★★★★★</div>
+        <div class="rec-text">« Testo della recensione da inserire »</div>
+        <div class="rec-author">
+          <div class="rec-avatar">👤</div>
+          <div>
+            <div class="rec-name">Nome Cliente</div>
+            <div class="rec-loc">Città, Provincia</div>
+          </div>
+        </div>
+      </div>
+      <div class="rec-card">
+        <div class="rec-stars">★★★★★</div>
+        <div class="rec-text">« Testo della recensione da inserire »</div>
+        <div class="rec-author">
+          <div class="rec-avatar">👤</div>
+          <div>
+            <div class="rec-name">Nome Cliente</div>
+            <div class="rec-loc">Città, Provincia</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section class="section section-dark" id="contatti">
+  <div class="cont-inner">
+    <div class="reveal">
+      <div class="eyebrow eyebrow-light">Contattaci</div>
+      <h2 style="color:#fff">Richiedi il tuo<br><span class="hl-w">preventivo gratuito</span></h2>
+      <p class="lead lead-light">Compila il modulo o contattaci direttamente. Risponderemo entro poche ore con un preventivo senza impegno.</p>
+      <div class="cont-details">
+        <div class="cont-item">
+          <div class="cont-icon">📞</div>
+          <div>
+            <div class="cont-lbl">Telefono</div>
+            <div class="cont-val"><a href="tel:+39XXXXXXXXXX">+39 XXX XXX XXXX</a></div>
+          </div>
+        </div>
+        <div class="cont-item">
+          <div class="cont-icon">💬</div>
+          <div>
+            <div class="cont-lbl">WhatsApp</div>
+            <div class="cont-val"><a href="https://wa.me/39XXXXXXXXXX">Scrivici su WhatsApp</a></div>
+          </div>
+        </div>
+        <div class="cont-item">
+          <div class="cont-icon">📍</div>
+          <div>
+            <div class="cont-lbl">Zona di intervento</div>
+            <div class="cont-val">Pavia e provincia</div>
+          </div>
+        </div>
+        <div class="cont-item">
+          <div class="cont-icon">🕐</div>
+          <div>
+            <div class="cont-lbl">Orari</div>
+            <div class="cont-val">Lun–Ven 8:00–19:00 · Urgenze H24</div>
+          </div>
+        </div>
+        <div class="cont-item">
+          <div class="cont-icon">📘</div>
+          <div>
+            <div class="cont-lbl">Facebook</div>
+            <div class="cont-val"><a href="https://www.facebook.com/p/Hydrover-Termoidraulica-Raffaele-Barbotti-100083112455930/" target="_blank">Hydrover su Facebook →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cform reveal d2">
+      <div class="cform-title">Richiedi Preventivo Gratuito</div>
+      <div class="fg2">
+        <div class="fg"><label>Nome</label><input placeholder="Il tuo nome"></div>
+        <div class="fg"><label>Telefono</label><input type="tel" placeholder="+39 333 000 0000"></div>
+      </div>
+      <div class="fg"><label>Email</label><input type="email" placeholder="email@esempio.it"></div>
+      <div class="fg">
+        <label>Tipo di intervento</label>
+        <select>
+          <option value="" disabled selected>Seleziona...</option>
+          <option>Riparazione caldaia</option>
+          <option>Perdita d'acqua / Urgenza</option>
+          <option>Installazione caldaia nuova</option>
+          <option>Impianto idraulico</option>
+          <option>Riscaldamento a pavimento</option>
+          <option>Ristrutturazione bagno</option>
+          <option>Solare termico</option>
+          <option>Altro</option>
+        </select>
+      </div>
+      <div class="fg"><label>Descrizione</label><textarea placeholder="Descrivi brevemente il lavoro da fare o il problema..."></textarea></div>
+      <button class="submit-btn" onclick="this.textContent='✓ Richiesta inviata! Ti contatteremo presto.';this.style.background='#059669'">🔧 Invia Richiesta</button>
+      <div class="form-note">Inviando il modulo accetti la nostra privacy policy. I tuoi dati non verranno ceduti a terze parti.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 <strong>Hydrover — Termoidraulica Raffaele Barbotti</strong> · Pavia</div>
+  <div style="display:flex;gap:18px">
+    <a href="#">Privacy Policy</a>
+    <a href="https://www.facebook.com/p/Hydrover-Termoidraulica-Raffaele-Barbotti-100083112455930/" target="_blank">Facebook</a>
+  </div>
+</footer>
+
+<a class="wa-btn" href="https://wa.me/39XXXXXXXXXX" target="_blank" title="WhatsApp">💬</a>
+
+<script>
+const obs = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.height = window.scrollY > 50 ? '56px' : '68px';
+});
+</script>
+</body>
+</html>
